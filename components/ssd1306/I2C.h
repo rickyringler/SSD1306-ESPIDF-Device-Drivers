@@ -24,7 +24,7 @@ private:
     const SSD1306Pins*          Pins;
     uint8_t                     Address;
     SSD1306ControlBytes         ControlBytes;
-    SSD1306Commands             Commands;
+    SSD1306Registers            Registers;
     i2c_master_dev_handle_t     DeviceHandle = {};
     i2c_master_bus_handle_t     BusHandle    = {};
     i2c_device_config_t         DeviceConfig;

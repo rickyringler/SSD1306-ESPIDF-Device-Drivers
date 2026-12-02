@@ -9,6 +9,15 @@ SSD1306::SSD1306(const SSD1306Configuration& Configuration, const SSD1306Pins& P
     Init(Configuration, Pins, Protocol);
 }
 
+SSD1306::~SSD1306()
+{
+    if (Bus)
+    {
+        delete Bus;
+        Bus = nullptr;
+    }
+}
+
 [[gnu::cold]][[nodiscard]] bool SSD1306::Probe() const
 {
    return this->Bus->Probe();

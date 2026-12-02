@@ -8,6 +8,7 @@ class SSD1306
 {
 public:
     SSD1306(const SSD1306Configuration& Configuration, const SSD1306Pins& Pins, Protocols Protocol);
+    ~SSD1306();
 
     [[gnu::cold]][[nodiscard]] bool Probe() const;
     [[gnu::hot]] void Draw(const uint8_t Segment, const uint8_t Page, const uint8_t Offset, size_t Bytes, uint8_t* Data) const noexcept;

@@ -1,7 +1,7 @@
-#ifndef SSD1306_COMMANDS_H
-#define SSD1306_COMMANDS_H
+#ifndef SSD1306_REGISTERS_H
+#define SSD1306_REGISTERS_H
 
-struct SSD1306Commands
+struct SSD1306Registers
 {
     static constexpr int SYS_CALL                                 = 0x80;
     static constexpr int SET_CONTRAST_CONTROL                     = 0x81;

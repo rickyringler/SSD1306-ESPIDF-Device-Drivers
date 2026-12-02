@@ -25,7 +25,7 @@ private:
     spi_bus_config_t            BusConfig  = {};
     spi_device_handle_t         DeviceHandle = nullptr;
     SSD1306ControlBytes         ControlBytes;
-    SSD1306Commands             Commands;
+    SSD1306Registers             Registers;
 
     bool Init();
     void SetupPin(gpio_num_t Pin) const noexcept;

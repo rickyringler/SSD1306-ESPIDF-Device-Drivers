@@ -2,8 +2,7 @@
 #define SSD1306_BUSPROTOCOL_H
 
 #include "Configuration.h"
-#include "Commands.h"
-#include "ControlBytes.h"
+#include "Registers.h"
 #include "Pins.h"
 #include "Types.h"
 #include <driver/gpio.h>

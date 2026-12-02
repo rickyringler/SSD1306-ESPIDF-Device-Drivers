@@ -76,35 +76,35 @@ bool I2C::ValidateConfig()
 
 void I2C::Start() const
 {
-    WriteByte(Commands.SET_DISPLAY_OFF);
-    WriteByte(Commands.SET_DISPLAY_CLOCK_FREQ);
-    WriteByte(Commands.SYS_CALL);
-    WriteByte(Commands.SET_MULTIPLEX_RATIO);
+    WriteByte(Registers.SET_DISPLAY_OFF);
+    WriteByte(Registers.SET_DISPLAY_CLOCK_FREQ);
+    WriteByte(Registers.SYS_CALL);
+    WriteByte(Registers.SET_MULTIPLEX_RATIO);
     WriteByte(0x3F);
-    WriteByte(Commands.SET_DISPLAY_OFFSET);
+    WriteByte(Registers.SET_DISPLAY_OFFSET);
     WriteByte(ControlBytes.DUMMY_BYTE);
-    WriteByte(Commands.SET_DISPLAY_START_LINE);
-    WriteByte(Commands.SET_SEGMENT_REMAP_127);
-    WriteByte(Commands.SET_COM_OUTPUT_SCAN_DIRECTION_REMAPPED);
-    WriteByte(Commands.SET_COM_PINS_HARDWARE_CONFIG);
+    WriteByte(Registers.SET_DISPLAY_START_LINE);
+    WriteByte(Registers.SET_SEGMENT_REMAP_127);
+    WriteByte(Registers.SET_COM_OUTPUT_SCAN_DIRECTION_REMAPPED);
+    WriteByte(Registers.SET_COM_PINS_HARDWARE_CONFIG);
     WriteByte(0x12);
-    WriteByte(Commands.SET_CONTRAST_CONTROL);
-    WriteByte(Commands.DEFAULT_CONTRAST);
-    WriteByte(Commands.SET_PRECHARGE_PERIOD);
-    WriteByte((Commands.PHASE_TWO << 4 ) | Commands.PHASE_ONE);
-    WriteByte(Commands.SET_VCOM_DESELECT_LEVEL);
+    WriteByte(Registers.SET_CONTRAST_CONTROL);
+    WriteByte(Registers.DEFAULT_CONTRAST);
+    WriteByte(Registers.SET_PRECHARGE_PERIOD);
+    WriteByte((Registers.PHASE_TWO << 4 ) | Registers.PHASE_ONE);
+    WriteByte(Registers.SET_VCOM_DESELECT_LEVEL);
     WriteByte(0x40);
-    WriteByte(Commands.CHARGE_PUMP_SETTING);
-    WriteByte(Commands.ENABLE_CHARGE_PUMP);
-    WriteByte(Commands.SET_MEMORY_ADDRESSING_MODE);
-    WriteByte(Commands.PAGE_ADDRESSING_MODE);
-    WriteByte(Commands.SET_LOWER_COLUMN_START + 0x00);
-    WriteByte(Commands.SET_HIGHER_COLUMN_START + 0x00);
-    WriteByte(Commands.SET_PAGE_START | 0x00);
-    WriteByte(Commands.ENTIRE_DISPLAY_ON_WITH_CONTENT);
-    WriteByte(Commands.SET_NORMAL_DISPLAY);
-    WriteByte(Commands.DEACTIVATE_SCROLL);
-    WriteByte(Commands.SET_DISPLAY_ON);
+    WriteByte(Registers.CHARGE_PUMP_SETTING);
+    WriteByte(Registers.ENABLE_CHARGE_PUMP);
+    WriteByte(Registers.SET_MEMORY_ADDRESSING_MODE);
+    WriteByte(Registers.PAGE_ADDRESSING_MODE);
+    WriteByte(Registers.SET_LOWER_COLUMN_START + 0x00);
+    WriteByte(Registers.SET_HIGHER_COLUMN_START + 0x00);
+    WriteByte(Registers.SET_PAGE_START | 0x00);
+    WriteByte(Registers.ENTIRE_DISPLAY_ON_WITH_CONTENT);
+    WriteByte(Registers.SET_NORMAL_DISPLAY);
+    WriteByte(Registers.DEACTIVATE_SCROLL);
+    WriteByte(Registers.SET_DISPLAY_ON);
 }
 
 [[gnu::cold]] bool I2C::Probe()
@@ -154,7 +154,7 @@ void I2C::Start() const
             ScrollVertical(ScrollCommand, VerticalOffset);
             break;
         default:
-            WriteByte(Commands.DEACTIVATE_SCROLL);
+            WriteByte(Registers.DEACTIVATE_SCROLL);
             break;
     }
 }
@@ -168,7 +168,7 @@ void I2C::ScrollHorizontal(const uint8_t CommandByte) const noexcept
     WriteByte(0x07);
     WriteByte(0x00);
     WriteByte(0xFE);
-    WriteByte(Commands.ACTIVATE_SCROLL);
+    WriteByte(Registers.ACTIVATE_SCROLL);
 }
 
 void I2C::ScrollVertical(const uint8_t CommandByte, const uint8_t VerticalOffset) const noexcept
@@ -179,10 +179,10 @@ void I2C::ScrollVertical(const uint8_t CommandByte, const uint8_t VerticalOffset
     WriteByte(0x07);
     WriteByte(0x00);
     WriteByte(VerticalOffset);
-    WriteByte(Commands.SET_VERTICAL_SCROLL_AREA);
+    WriteByte(Registers.SET_VERTICAL_SCROLL_AREA);
     WriteByte(ControlBytes.DUMMY_BYTE);
-    WriteByte(Commands.SET_DISPLAY_START_LINE);
-    WriteByte(Commands.ACTIVATE_SCROLL);
+    WriteByte(Registers.SET_DISPLAY_START_LINE);
+    WriteByte(Registers.ACTIVATE_SCROLL);
 }
 
 void I2C::Clear(const uint8_t Segment, const uint8_t Page, const uint8_t Offset) const noexcept
@@ -233,7 +233,7 @@ void I2C::IndexGDDRAM(const uint8_t Segment, const uint8_t Page, uint8_t Offset)
 {
     const uint8_t SegmentLow = OffsetLow(Segment, Offset);
     const uint8_t SegmentHigh = OffsetHigh(Segment, Offset);
-    WriteByte(Commands.SET_LOWER_COLUMN_START + SegmentLow);
-    WriteByte(Commands.SET_HIGHER_COLUMN_START + SegmentHigh);
-    WriteByte(Commands.SET_PAGE_START | Page);
+    WriteByte(Registers.SET_LOWER_COLUMN_START + SegmentLow);
+    WriteByte(Registers.SET_HIGHER_COLUMN_START + SegmentHigh);
+    WriteByte(Registers.SET_PAGE_START | Page);
 }

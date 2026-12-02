@@ -107,35 +107,35 @@ void SPI::SetupPin(const gpio_num_t Pin) const noexcept
 
 void SPI::Start() const noexcept
 {
-    WriteByte(Commands.SET_DISPLAY_OFF ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_DISPLAY_CLOCK_FREQ ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SYS_CALL ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_MULTIPLEX_RATIO ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_DISPLAY_OFF ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_DISPLAY_CLOCK_FREQ ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SYS_CALL ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_MULTIPLEX_RATIO ,ControlBytes.COMMAND_MODE, Pins->DC);
     WriteByte(0x3F ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_DISPLAY_OFFSET ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_DISPLAY_OFFSET ,ControlBytes.COMMAND_MODE, Pins->DC);
     WriteByte(ControlBytes.DUMMY_BYTE ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_DISPLAY_START_LINE ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_SEGMENT_REMAP_127 ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_COM_OUTPUT_SCAN_DIRECTION_REMAPPED ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_COM_PINS_HARDWARE_CONFIG ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_DISPLAY_START_LINE ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_SEGMENT_REMAP_127 ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_COM_OUTPUT_SCAN_DIRECTION_REMAPPED ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_COM_PINS_HARDWARE_CONFIG ,ControlBytes.COMMAND_MODE, Pins->DC);
     WriteByte(0x12 ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_CONTRAST_CONTROL ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.DEFAULT_CONTRAST ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_PRECHARGE_PERIOD ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte((Commands.PHASE_TWO << 4 ) | Commands.PHASE_ONE ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_VCOM_DESELECT_LEVEL ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_CONTRAST_CONTROL ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.DEFAULT_CONTRAST ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_PRECHARGE_PERIOD ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte((Registers.PHASE_TWO << 4 ) | Registers.PHASE_ONE ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_VCOM_DESELECT_LEVEL ,ControlBytes.COMMAND_MODE, Pins->DC);
     WriteByte(0x40 ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.CHARGE_PUMP_SETTING ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.ENABLE_CHARGE_PUMP ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_MEMORY_ADDRESSING_MODE,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.PAGE_ADDRESSING_MODE,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_LOWER_COLUMN_START + 0x00 ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_HIGHER_COLUMN_START + 0x00 ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_PAGE_START | 0x00 ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.ENTIRE_DISPLAY_ON_WITH_CONTENT ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_NORMAL_DISPLAY ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.DEACTIVATE_SCROLL ,ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_DISPLAY_ON ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.CHARGE_PUMP_SETTING ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.ENABLE_CHARGE_PUMP ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_MEMORY_ADDRESSING_MODE,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.PAGE_ADDRESSING_MODE,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_LOWER_COLUMN_START + 0x00 ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_HIGHER_COLUMN_START + 0x00 ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_PAGE_START | 0x00 ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.ENTIRE_DISPLAY_ON_WITH_CONTENT ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_NORMAL_DISPLAY ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.DEACTIVATE_SCROLL ,ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_DISPLAY_ON ,ControlBytes.COMMAND_MODE, Pins->DC);
 }
 
 [[gnu::cold]] bool SPI::Probe()
@@ -145,7 +145,7 @@ void SPI::Start() const noexcept
     spi_transaction_t Transaction = {};
     Transaction.flags = SPI_TRANS_USE_TXDATA;
     Transaction.length = Config->BIT_SIZE;
-    Transaction.tx_data[0] = Commands.SET_DISPLAY_ON;
+    Transaction.tx_data[0] = Registers.SET_DISPLAY_ON;
 
     ESP_LOGD(Tag, "Probe : Transmitting");
     gpio_set_level((gpio_num_t)Pins->DC, 0);
@@ -155,7 +155,7 @@ void SPI::Start() const noexcept
     vTaskDelay(Timeout);
     Transaction.flags = SPI_TRANS_USE_TXDATA;
     Transaction.length = Config->BIT_SIZE;
-    Transaction.tx_data[0] = Commands.SET_DISPLAY_OFF;
+    Transaction.tx_data[0] = Registers.SET_DISPLAY_OFF;
     Response = spi_device_transmit(DeviceHandle, &Transaction);
 
    return Response == ESP_OK;
@@ -196,7 +196,7 @@ void SPI::ScrollHorizontal(const uint8_t ScrollCommand) const noexcept
     WriteByte(0x07, ControlBytes.DATA_MODE, Pins->DC);
     WriteByte(0x00, ControlBytes.DATA_MODE, Pins->DC);
     WriteByte(0xFE, ControlBytes.DATA_MODE, Pins->DC);
-    WriteByte(Commands.ACTIVATE_SCROLL, ControlBytes.DATA_MODE, Pins->DC);
+    WriteByte(Registers.ACTIVATE_SCROLL, ControlBytes.DATA_MODE, Pins->DC);
 }
 
 void SPI::ScrollVertical(const uint8_t ScrollCommand, const uint8_t VerticalOffset) const noexcept
@@ -207,10 +207,10 @@ void SPI::ScrollVertical(const uint8_t ScrollCommand, const uint8_t VerticalOffs
     WriteByte(0x07, ControlBytes.DATA_MODE, Pins->DC);
     WriteByte(0x00, ControlBytes.DATA_MODE, Pins->DC);
     WriteByte(VerticalOffset, ControlBytes.DATA_MODE, Pins->DC);
-    WriteByte(Commands.SET_VERTICAL_SCROLL_AREA, ControlBytes.DATA_MODE, Pins->DC);
+    WriteByte(Registers.SET_VERTICAL_SCROLL_AREA, ControlBytes.DATA_MODE, Pins->DC);
     WriteByte(ControlBytes.DUMMY_BYTE, ControlBytes.DATA_MODE, Pins->DC);
-    WriteByte(Commands.SET_DISPLAY_START_LINE, ControlBytes.DATA_MODE, Pins->DC);
-    WriteByte(Commands.ACTIVATE_SCROLL, ControlBytes.DATA_MODE, Pins->DC);
+    WriteByte(Registers.SET_DISPLAY_START_LINE, ControlBytes.DATA_MODE, Pins->DC);
+    WriteByte(Registers.ACTIVATE_SCROLL, ControlBytes.DATA_MODE, Pins->DC);
 }
 
 void SPI::Clear(const uint8_t Segment, const uint8_t Page, const uint8_t Offset) const noexcept
@@ -263,23 +263,23 @@ bool SPI::WriteBuffer(const uint8_t* Data, const size_t Bytes, const uint8_t Com
 
 void SPI::Mode(const uint8_t CommandByte, const uint8_t Pin) const noexcept
 {
-    gpio_set_level((gpio_num_t)Pin, CommandByte);
+    gpio_set_level(static_cast<gpio_num_t>(Pin), CommandByte);
 }
 
 void SPI::IndexGDDRAM(const uint8_t Segment, const uint8_t Page, const uint8_t Offset) const noexcept
 {
     const uint8_t SegmentLow = OffsetLow(Segment, Offset);
     const uint8_t SegmentHigh = OffsetHigh(Segment, Offset);
-    WriteByte(Commands.SET_LOWER_COLUMN_START + SegmentLow , ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_HIGHER_COLUMN_START + SegmentHigh , ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_PAGE_START | Page , ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_LOWER_COLUMN_START + SegmentLow , ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_HIGHER_COLUMN_START + SegmentHigh , ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_PAGE_START | Page , ControlBytes.COMMAND_MODE, Pins->DC);
 }
 
 void SPI::IndexGDDRAM(const uint8_t SegmentLow, const uint8_t SegmentHigh, const uint8_t Page, const uint8_t Offset) const noexcept
 {
     const uint8_t OffsetSegmentLow = OffsetLow(SegmentLow, Offset);
     const uint8_t OffsetSegmentHigh = OffsetHigh(SegmentHigh, Offset);
-    WriteByte(Commands.SET_LOWER_COLUMN_START + OffsetSegmentLow , ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_HIGHER_COLUMN_START + OffsetSegmentHigh , ControlBytes.COMMAND_MODE, Pins->DC);
-    WriteByte(Commands.SET_PAGE_START | Page , ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_LOWER_COLUMN_START + OffsetSegmentLow , ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_HIGHER_COLUMN_START + OffsetSegmentHigh , ControlBytes.COMMAND_MODE, Pins->DC);
+    WriteByte(Registers.SET_PAGE_START | Page , ControlBytes.COMMAND_MODE, Pins->DC);
 }
